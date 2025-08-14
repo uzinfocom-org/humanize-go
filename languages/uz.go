@@ -2,6 +2,7 @@ package languages
 
 import (
 	"fmt"
+	"time"
 
 	"github.com/uzinfocom-org/humanize-go/utilities"
 )
@@ -71,6 +72,32 @@ func (l *UzDef) IntToWords(n int) string {
 	}
 
 	return result
+}
+
+func (l *UzDef) IntToOrdinal(n int) string {
+	if n == 0 {
+		return "0-chi"
+	}
+
+	negative := n < 0
+	if negative {
+		n = -n
+	}
+
+	result := fmt.Sprintf("%d-chi", n)
+	if negative {
+		result = "-" + result
+	}
+
+	return result
+}
+
+func (l *UzDef) RelativeTime(d time.Duration) string {
+	return utilities.FormatRelativeTime(d, uzTimeLabels)
+}
+
+func (l *UzDef) ByteSize(bytes uint64, binary bool) string {
+	return utilities.FormatBytes(bytes, binary, engDecimalUnits)
 }
 
 var Uz = UzDef{
